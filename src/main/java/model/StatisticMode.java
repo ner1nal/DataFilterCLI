@@ -1,6 +1,6 @@
 package model;
 
-public enum StatisticsMode {
+public enum StatisticMode {
     SHORT,
     FULL,
     NONE
