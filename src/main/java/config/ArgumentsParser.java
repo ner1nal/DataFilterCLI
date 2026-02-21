@@ -1,8 +1,9 @@
-package util;
+package config;
 
-import config.AppConfig;
 import model.StatisticMode;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -20,11 +21,15 @@ public class ArgumentsParser {
 
         int i = 0;
         while (i < args.length) {
-            switch(args[i]) {
+            switch (args[i]) {
                 case "-o" -> {
-                    if(i + 1 >= args.length) {
+                    if (i + 1 >= args.length) {
                         throw new IllegalArgumentException("Не указан путь после -o");
                     } else {
+                        Path output = Path.of(args[i + 1]);
+                        if (Files.exists(output) && !Files.isDirectory(output)) {
+                            throw new IllegalArgumentException("Путь вывода должен быть директорией");
+                        }
                         if (args[i + 1].equals("-o") || !outputPath.equals(".")) {
                             throw new IllegalArgumentException("Дублированный флаг -o");
                         } else if (SUPPORTED_FLAGS.contains(args[i + 1])) {
@@ -36,7 +41,7 @@ public class ArgumentsParser {
                     }
                 }
                 case "-p" -> {
-                    if(i + 1 >= args.length) {
+                    if (i + 1 >= args.length) {
                         throw new IllegalArgumentException("Не указан префикс после -p");
                     } else {
                         if (args[i + 1].equals("-p") || !outputPath.equals(".")) {
@@ -59,7 +64,7 @@ public class ArgumentsParser {
                 case "-s" -> {
                     if (statisticMode == StatisticMode.SHORT) {
                         throw new IllegalArgumentException("Дублированный флаг -s");
-                    } else if(statisticMode == StatisticMode.FULL) {
+                    } else if (statisticMode == StatisticMode.FULL) {
                         throw new IllegalArgumentException("Указаны взаимоисключающие флаги -s и -f");
                     } else {
                         statisticMode = StatisticMode.SHORT;
@@ -68,13 +73,18 @@ public class ArgumentsParser {
                 case "-f" -> {
                     if (statisticMode == StatisticMode.FULL) {
                         throw new IllegalArgumentException("Дублированный флаг -f");
-                    } else if(statisticMode == StatisticMode.SHORT) {
+                    } else if (statisticMode == StatisticMode.SHORT) {
                         throw new IllegalArgumentException("Указаны взаимоисключающие флаги -s и -f");
                     } else {
                         statisticMode = StatisticMode.FULL;
                     }
                 }
-                default -> inputFiles.add(args[i]);
+                default -> {
+                    if (args[i].startsWith("-")) {
+                        throw new IllegalArgumentException("Указан неизвестный флаг: " + args[i]);
+                    }
+                    inputFiles.add(args[i]);
+                }
             }
             i++;
         }
