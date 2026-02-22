@@ -1,5 +1,5 @@
 import config.AppConfig;
-import config.ArgumentsParser;
+import cli.ArgumentProvider;
 import processing.DataProcessor;
 
 import java.io.IOException;
@@ -7,7 +7,7 @@ import java.io.IOException;
 public class Main {
     public static void main(String[] args) {
         try {
-            AppConfig config = ArgumentsParser.parse(args);
+            AppConfig config = ArgumentProvider.provide(args);
             DataProcessor processor = new DataProcessor();
             processor.process(config);
         } catch (IllegalArgumentException e) {

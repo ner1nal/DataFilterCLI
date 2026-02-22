@@ -12,7 +12,7 @@ import java.nio.file.Path;
 
 public class DataProcessor {
     public void process(AppConfig config) throws IOException {
-        StatisticsCollector stats = new StatisticsCollector();
+        StatisticCollector stats = new StatisticCollector();
         DetectionResult result;
 
         String line;

@@ -1,6 +1,7 @@
 package io;
 
 import config.AppConfig;
+import lombok.RequiredArgsConstructor;
 import model.DetectionResult;
 
 import java.io.BufferedWriter;
@@ -15,36 +16,37 @@ import static java.nio.file.StandardOpenOption.WRITE;
 import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
 
 
+@RequiredArgsConstructor
 public class ResultWriter implements AutoCloseable {
     private BufferedWriter integerWriter;
     private BufferedWriter floatWriter;
     private BufferedWriter stringWriter;
 
-    private final AppConfig config;
+    private final static String INT_FILE_NAME = "integers.txt";
+    private final static String FLOAT_FILE_NAME = "floats.txt";
+    private final static String STRING_FILE_NAME = "strings.txt";
 
-    public ResultWriter(AppConfig config) {
-        this.config = config;
-    }
+    private final AppConfig config;
 
     public void write(DetectionResult result, String originalLine) throws IOException {
         switch (result.type()) {
             case INTEGER -> {
                 if (integerWriter == null) {
-                    integerWriter = createWriter("integers.txt");
+                    integerWriter = createWriter(INT_FILE_NAME);
                 }
                 integerWriter.write(originalLine);
                 integerWriter.newLine();
             }
             case FLOAT -> {
                 if (floatWriter == null) {
-                    floatWriter = createWriter("floats.txt");
+                    floatWriter = createWriter(FLOAT_FILE_NAME);
                 }
                 floatWriter.write(originalLine);
                 floatWriter.newLine();
             }
             case STRING -> {
                 if (stringWriter == null) {
-                    stringWriter = createWriter("strings.txt");
+                    stringWriter = createWriter(STRING_FILE_NAME);
                 }
                 stringWriter.write(originalLine);
                 stringWriter.newLine();

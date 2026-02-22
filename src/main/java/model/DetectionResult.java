@@ -2,23 +2,17 @@ package model;
 
 public record DetectionResult(
         DataType type,
-        Long longValue,
-        Double doubleValue
+        Number value
 ) {
     public DetectionResult {
         switch (type) {
-            case INTEGER -> {
-                if (longValue == null || doubleValue != null) {
-                    throw new IllegalArgumentException("Недопустимое состояние DetectionResult");
-                }
-            }
-            case FLOAT -> {
-                if (doubleValue == null || longValue != null) {
+            case INTEGER, FLOAT -> {
+                if (value == null) {
                     throw new IllegalArgumentException("Недопустимое состояние DetectionResult");
                 }
             }
             case STRING -> {
-                if (longValue != null || doubleValue != null) {
+                if (value != null ) {
                     throw new IllegalArgumentException("Недопустимое состояние DetectionResult");
                 }
             }
