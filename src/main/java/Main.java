@@ -1,3 +1,4 @@
+import common.ErrorMessages;
 import config.AppConfig;
 import cli.ArgumentProvider;
 import processing.DataProcessor;
@@ -12,6 +13,7 @@ public class Main {
             processor.process(config);
         } catch (IllegalArgumentException e) {
             System.err.println("Ошибка аргументов: " + e.getMessage());
+            System.err.printf(ErrorMessages.ARGUMENTS_ERROR, e.getMessage());
             System.exit(1);
         } catch (IOException ex) {
             System.err.println(ex.getMessage());

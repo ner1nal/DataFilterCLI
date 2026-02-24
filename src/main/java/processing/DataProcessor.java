@@ -1,5 +1,6 @@
 package processing;
 
+import common.ErrorMessages;
 import config.AppConfig;
 import io.ResultWriter;
 import model.DetectionResult;
@@ -13,6 +14,7 @@ import java.nio.file.Path;
 public class DataProcessor {
     public void process(AppConfig config) throws IOException {
         StatisticCollector stats = new StatisticCollector();
+        StatisticSnapshot snapshot;
         DetectionResult result;
 
         String line;
@@ -23,7 +25,7 @@ public class DataProcessor {
                 try {
                     reader = Files.newBufferedReader(Path.of(fileName));
                 } catch (IOException e) {
-                    System.err.println("Ошибка чтения файла: " + fileName);
+                    System.err.printf(ErrorMessages.FILE_READ_ERROR, fileName);
                     continue;
                 }
 
@@ -36,10 +38,11 @@ public class DataProcessor {
                 }
             }
             if (config.statisticMode() != StatisticMode.NONE) {
-                stats.print(config.statisticMode());
+                snapshot = stats.getSnapshot();
+                StatisticPrinter.print(snapshot, config.statisticMode());
             }
         } catch (IOException e) {
-            throw new IOException("Ошибка записи результата: " + e.getMessage(), e);
+            throw new IOException(String.format(ErrorMessages.OUTPUT_WRITE_ERROR, e.getMessage()));
         }
     }
 }

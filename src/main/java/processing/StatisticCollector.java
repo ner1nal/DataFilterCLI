@@ -1,7 +1,6 @@
 package processing;
 
 import model.DetectionResult;
-import model.StatisticMode;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -62,45 +61,20 @@ public class StatisticCollector {
         }
     }
 
-    public void print(StatisticMode mode) {
-        if (mode != StatisticMode.NONE) {
-            printInteger(mode);
-            printFloat(mode);
-            printString(mode);
+    public StatisticSnapshot getSnapshot() {
+        BigDecimal intAvg = null;
+        if (intCount > 0) {
+            intAvg = BigDecimal.valueOf(intSum).divide(BigDecimal.valueOf(intCount), MathContext.DECIMAL128)
+                    .stripTrailingZeros();
         }
-    }
 
-    private void printInteger(StatisticMode mode) {
-        if (intCount == 0) return;
-
-        System.out.format("%nInteger statistic: %nCount: %s", intCount);
-        if (mode == StatisticMode.FULL) {
-            System.out.format("%nSum: %s %nMax: %s %nMin: %s %nAverage: %s%n",
-                    intSum, intMax, intMin, getIntAvg());
+        double floatAvg = 0;
+        if (floatCount > 0) {
+            floatAvg = floatSum / floatCount;
         }
-    }
 
-    private String getIntAvg() {
-        BigDecimal avg = BigDecimal.valueOf(intSum).divide(BigDecimal.valueOf(intCount), MathContext.DECIMAL128);
-        return avg.stripTrailingZeros().toPlainString();
-    }
-
-    private void printFloat(StatisticMode mode) {
-        if (floatCount == 0) return;
-
-        System.out.format("%nFloat statistic: %nCount: %s", floatCount);
-         if (mode == StatisticMode.FULL) {
-            System.out.format("%nSum: %.10g %nMax: %.10g %nMin: %.10g %nAverage: %.10g%n",
-                    floatSum, floatMax, floatMin, (floatSum / floatCount));
-        }
-    }
-
-    private void printString(StatisticMode mode) {
-        if (stringCount == 0) return;
-
-        System.out.format("%nString statistic: %nCount: %s", stringCount);
-        if (mode == StatisticMode.FULL) {
-            System.out.format("%nMax length: %s %nMin length: %s", stringMaxLength, stringMinLength);
-        }
+        return new StatisticSnapshot(intCount, intMax, intMin, intSum, intAvg,
+                floatCount, floatMax, floatMin, floatSum, floatAvg,
+                stringCount, stringMaxLength, stringMinLength);
     }
 }
