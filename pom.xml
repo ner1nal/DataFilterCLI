@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.tls123</groupId>
-    <artifactId>ShiftTestTask</artifactId>
+    <artifactId>DataFilterCLI</artifactId>
     <version>1.0</version>
 
     <properties>
@@ -52,6 +52,4 @@
             </plugin>
         </plugins>
     </build>
-
-
 </project>
