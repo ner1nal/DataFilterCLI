@@ -1,4 +1,4 @@
-package processing;
+package processing.stats;
 
 import model.StatisticMode;
 
@@ -14,9 +14,9 @@ public class StatisticPrinter {
     private static void printInteger(StatisticSnapshot snapshot, StatisticMode mode) {
         if (snapshot.intCount() == 0) return;
 
-        System.out.format("%nInteger statistic: %nCount: %s", snapshot.intCount());
+        System.out.format("%nInteger statistic: %nCount: %s%n", snapshot.intCount());
         if (mode == StatisticMode.FULL) {
-            System.out.format("%nSum: %s %nMax: %s %nMin: %s %nAverage: %s%n",
+            System.out.format("Sum: %s %nMax: %s %nMin: %s %nAverage: %s%n%n",
                     snapshot.intSum(), snapshot.intMax(), snapshot.intMin(), snapshot.intAvg().toPlainString());
         }
     }
@@ -24,9 +24,9 @@ public class StatisticPrinter {
     private static void printFloat(StatisticSnapshot snapshot, StatisticMode mode) {
         if (snapshot.floatCount() == 0) return;
 
-        System.out.format("%nFloat statistic: %nCount: %s", snapshot.floatCount());
+        System.out.format("%nFloat statistic: %nCount: %s%n", snapshot.floatCount());
         if (mode == StatisticMode.FULL) {
-            System.out.format("%nSum: %.10g %nMax: %.10g %nMin: %.10g %nAverage: %.10g%n",
+            System.out.format("Sum: %.10g %nMax: %.10g %nMin: %.10g %nAverage: %.10g%n%n",
                     snapshot.floatSum(), snapshot.floatMax(), snapshot.floatMin(), snapshot.floatAvg());
         }
     }
@@ -34,9 +34,9 @@ public class StatisticPrinter {
     private static void printString(StatisticSnapshot snapshot, StatisticMode mode) {
         if (snapshot.stringCount() == 0) return;
 
-        System.out.format("%nString statistic: %nCount: %s", snapshot.stringCount());
+        System.out.format("%nString statistic: %nCount: %s%n", snapshot.stringCount());
         if (mode == StatisticMode.FULL) {
-            System.out.format("%nMax length: %s %nMin length: %s%n",
+            System.out.format("Max length: %s %nMin length: %s%n%n",
                     snapshot.stringMaxLength(), snapshot.stringMinLength());
         }
     }

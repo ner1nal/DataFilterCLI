@@ -1,4 +1,4 @@
-package processing;
+package processing.stats;
 
 import model.DetectionResult;
 

@@ -13,6 +13,8 @@ public final class ErrorMessages {
     public static final String MISSING_INPUT_FILES = "Не указаны входные файлы";
     public static final String NO_VALUE_SPECIFIED_AFTER_FLAG = "Не указано значение после %s";
     public static final String INVALID_DETECTION_RESULT_STATE = "Недопустимое состояние DetectionResult";
-    public static final String FILE_READ_ERROR = "Ошибка чтения файла: %s";
+    public static final String FILE_READ_ERROR = "Ошибка чтения файла: %s%n";
     public static final String OUTPUT_WRITE_ERROR = "Ошибка записи результата: %s";
+    public static final String TASK_EXECUTION_ERROR = "Ошибка выполнения задачи: %s%n";
+    public static final String EXECUTION_INTERRUPTED = "Выполнение прервано";
 }

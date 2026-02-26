@@ -2,7 +2,7 @@ package io;
 
 import config.AppConfig;
 import lombok.RequiredArgsConstructor;
-import model.DetectionResult;
+import processing.LineEntry;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -10,10 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import static java.nio.file.StandardOpenOption.CREATE;
-import static java.nio.file.StandardOpenOption.APPEND;
-import static java.nio.file.StandardOpenOption.WRITE;
-import static java.nio.file.StandardOpenOption.TRUNCATE_EXISTING;
+import static java.nio.file.StandardOpenOption.*;
 
 
 @RequiredArgsConstructor
@@ -28,27 +25,27 @@ public class ResultWriter implements AutoCloseable {
 
     private final AppConfig config;
 
-    public void write(DetectionResult result, String originalLine) throws IOException {
-        switch (result.type()) {
+    public void write(LineEntry entry) throws IOException {
+        switch (entry.result().type()) {
             case INTEGER -> {
                 if (integerWriter == null) {
                     integerWriter = createWriter(INT_FILE_NAME);
                 }
-                integerWriter.write(originalLine);
+                integerWriter.write(entry.originalLine());
                 integerWriter.newLine();
             }
             case FLOAT -> {
                 if (floatWriter == null) {
                     floatWriter = createWriter(FLOAT_FILE_NAME);
                 }
-                floatWriter.write(originalLine);
+                floatWriter.write(entry.originalLine());
                 floatWriter.newLine();
             }
             case STRING -> {
                 if (stringWriter == null) {
                     stringWriter = createWriter(STRING_FILE_NAME);
                 }
-                stringWriter.write(originalLine);
+                stringWriter.write(entry.originalLine());
                 stringWriter.newLine();
             }
         }
