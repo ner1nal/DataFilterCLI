@@ -8,7 +8,8 @@ public enum SupportedFlag {
     PREFIX("-p"),
     APPEND("-a"),
     SHORT_STAT("-s"),
-    FULL_STAT("-f");
+    FULL_STAT("-f"),
+    EXPLICIT_FILE("--");
 
     private final String value;
 

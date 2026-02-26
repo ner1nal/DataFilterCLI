@@ -1,6 +1,6 @@
+import cli.ArgumentProvider;
 import common.ErrorMessages;
 import config.AppConfig;
-import cli.ArgumentProvider;
 import processing.DataProcessor;
 
 import java.io.IOException;
@@ -11,8 +11,8 @@ public class Main {
             AppConfig config = ArgumentProvider.provide(args);
             DataProcessor processor = new DataProcessor();
             processor.process(config);
+            System.out.println("Работа программы завершена");
         } catch (IllegalArgumentException e) {
-            System.err.println("Ошибка аргументов: " + e.getMessage());
             System.err.printf(ErrorMessages.ARGUMENTS_ERROR, e.getMessage());
             System.exit(1);
         } catch (IOException ex) {
