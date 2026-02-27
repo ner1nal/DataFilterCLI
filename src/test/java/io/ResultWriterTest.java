@@ -125,6 +125,8 @@ class ResultWriterTest {
         try (ResultWriter writer = new ResultWriter(config)) {
         }
 
-        assertEquals(0, Files.list(tempDir).count());
+        try (var stream = Files.list(tempDir)) {
+            assertEquals(0, stream.count());
+        }
     }
 }

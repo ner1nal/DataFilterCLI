@@ -1,5 +1,5 @@
 import cli.ArgumentProvider;
-import common.ErrorMessages;
+import common.ErrorMessage;
 import config.AppConfig;
 import processing.DataProcessor;
 
@@ -13,7 +13,7 @@ public class Main {
             processor.process(config);
             System.out.println("Работа программы завершена");
         } catch (IllegalArgumentException e) {
-            System.err.printf(ErrorMessages.ARGUMENTS_ERROR, e.getMessage());
+            System.err.printf(ErrorMessage.ARGUMENTS_ERROR, e.getMessage());
             System.exit(1);
         } catch (IOException ex) {
             System.err.println(ex.getMessage());

@@ -1,7 +1,7 @@
 package common;
 
-public final class ErrorMessages {
-    private ErrorMessages() {
+public final class ErrorMessage {
+    private ErrorMessage() {
     }
 
     public static final String ARGUMENTS_ERROR = "Ошибка аргументов: %s";

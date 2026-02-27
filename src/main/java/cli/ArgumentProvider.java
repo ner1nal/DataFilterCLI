@@ -1,6 +1,6 @@
 package cli;
 
-import common.ErrorMessages;
+import common.ErrorMessage;
 import config.AppConfig;
 import model.StatisticMode;
 import model.SupportedFlag;
@@ -31,7 +31,7 @@ public class ArgumentProvider {
 
             if (flag == null) {
                 if (args[i].startsWith(FLAG_PREFIX)) {
-                    throw new IllegalArgumentException(String.format(ErrorMessages.UNKNOWN_FLAG, args[i]));
+                    throw new IllegalArgumentException(String.format(ErrorMessage.UNKNOWN_FLAG, args[i]));
                 }
                 validateTxtFile(args[i]);
                 inputFiles.add(args[i]);
@@ -43,14 +43,14 @@ public class ArgumentProvider {
                 case OUTPUT_PATH -> {
                     if (outputPathSpecified) {
                         throw new IllegalArgumentException(
-                                String.format(ErrorMessages.DUPLICATE_FLAGS_USED, SupportedFlag.OUTPUT_PATH.value()));
+                                String.format(ErrorMessage.DUPLICATE_FLAGS_USED, SupportedFlag.OUTPUT_PATH.value()));
                     }
 
                     String next = requireValue(args, i, flag.value());
 
                     Path output = Path.of(next);
                     if (Files.exists(output) && !Files.isDirectory(output)) {
-                        throw new IllegalArgumentException(ErrorMessages.OUTPUT_PATH_MUST_BE_DIRECTORY);
+                        throw new IllegalArgumentException(ErrorMessage.OUTPUT_PATH_MUST_BE_DIRECTORY);
                     }
 
                     outputPath = next;
@@ -60,7 +60,7 @@ public class ArgumentProvider {
                 case PREFIX -> {
                     if (prefixSpecified) {
                         throw new IllegalArgumentException(
-                                String.format(ErrorMessages.DUPLICATE_FLAGS_USED, SupportedFlag.PREFIX.value()));
+                                String.format(ErrorMessage.DUPLICATE_FLAGS_USED, SupportedFlag.PREFIX.value()));
                     }
 
                     prefix = requireValue(args, i, flag.value());
@@ -71,7 +71,7 @@ public class ArgumentProvider {
                 case APPEND -> {
                     if (append) {
                         throw new IllegalArgumentException(
-                                String.format(ErrorMessages.DUPLICATE_FLAGS_USED, SupportedFlag.APPEND.value()));
+                                String.format(ErrorMessage.DUPLICATE_FLAGS_USED, SupportedFlag.APPEND.value()));
                     } else {
                         append = true;
                     }
@@ -79,9 +79,9 @@ public class ArgumentProvider {
                 case SHORT_STAT -> {
                     if (statisticMode == StatisticMode.SHORT) {
                         throw new IllegalArgumentException(
-                                String.format(ErrorMessages.DUPLICATE_FLAGS_USED, SupportedFlag.SHORT_STAT.value()));
+                                String.format(ErrorMessage.DUPLICATE_FLAGS_USED, SupportedFlag.SHORT_STAT.value()));
                     } else if (statisticMode == StatisticMode.FULL) {
-                        throw new IllegalArgumentException(ErrorMessages.MUTUALLY_EXCLUSIVE_FLAGS);
+                        throw new IllegalArgumentException(ErrorMessage.MUTUALLY_EXCLUSIVE_FLAGS);
                     } else {
                         statisticMode = StatisticMode.SHORT;
                     }
@@ -89,9 +89,9 @@ public class ArgumentProvider {
                 case FULL_STAT -> {
                     if (statisticMode == StatisticMode.FULL) {
                         throw new IllegalArgumentException(
-                                String.format(ErrorMessages.DUPLICATE_FLAGS_USED, SupportedFlag.FULL_STAT.value()));
+                                String.format(ErrorMessage.DUPLICATE_FLAGS_USED, SupportedFlag.FULL_STAT.value()));
                     } else if (statisticMode == StatisticMode.SHORT) {
-                        throw new IllegalArgumentException(ErrorMessages.MUTUALLY_EXCLUSIVE_FLAGS);
+                        throw new IllegalArgumentException(ErrorMessage.MUTUALLY_EXCLUSIVE_FLAGS);
                     } else {
                         statisticMode = StatisticMode.FULL;
                     }
@@ -107,7 +107,7 @@ public class ArgumentProvider {
         }
 
         if (inputFiles.isEmpty()) {
-            throw new IllegalArgumentException(ErrorMessages.MISSING_INPUT_FILES);
+            throw new IllegalArgumentException(ErrorMessage.MISSING_INPUT_FILES);
         }
         return new AppConfig(append, statisticMode, outputPath, prefix, inputFiles);
     }
@@ -116,18 +116,18 @@ public class ArgumentProvider {
         Path path = Path.of(filename);
         String name = path.getFileName().toString();
         if (!name.toLowerCase().endsWith(TXT_FILE_EXTENSION)) {
-            throw new IllegalArgumentException(ErrorMessages.ONLY_TXT_FILES_SUPPORTED);
+            throw new IllegalArgumentException(ErrorMessage.ONLY_TXT_FILES_SUPPORTED);
         }
     }
 
     private static String requireValue(String[] args, int index, String flagName) {
         if (index + 1 >= args.length) {
-            throw new IllegalArgumentException(String.format(ErrorMessages.NO_VALUE_SPECIFIED_AFTER_FLAG, flagName));
+            throw new IllegalArgumentException(String.format(ErrorMessage.NO_VALUE_SPECIFIED_AFTER_FLAG, flagName));
         }
 
         String next = args[index + 1];
         if (SupportedFlag.from(next) != null) {
-            throw new IllegalArgumentException(String.format(ErrorMessages.NO_VALUE_SPECIFIED_AFTER_FLAG, flagName));
+            throw new IllegalArgumentException(String.format(ErrorMessage.NO_VALUE_SPECIFIED_AFTER_FLAG, flagName));
         }
 
         return next;

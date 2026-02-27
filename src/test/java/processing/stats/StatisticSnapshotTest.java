@@ -26,8 +26,9 @@ class StatisticSnapshotTest {
 
     private StatisticSnapshot snapshot2() {
         return new StatisticSnapshot(
-                3, 20, -2, 25, BigDecimal.valueOf(25).divide(BigDecimal.valueOf(3),
-                        MathContext.DECIMAL128).stripTrailingZeros(),
+                3, 20, -2, 25, BigDecimal.valueOf(25)
+                .divide(BigDecimal.valueOf(3), MathContext.DECIMAL128)
+                .stripTrailingZeros(),
                 1, 7.0, 7.0, 7.0, 7.0,
                 1, 10, 10
         );
@@ -42,12 +43,7 @@ class StatisticSnapshotTest {
                 () -> assertEquals(20, merged.intMax()),
                 () -> assertEquals(-2, merged.intMin()),
                 () -> assertEquals(40, merged.intSum()),
-                () -> assertEquals(
-                        BigDecimal.valueOf(40)
-                                .divide(BigDecimal.valueOf(5), MathContext.DECIMAL128)
-                                .stripTrailingZeros(),
-                        merged.intAvg()
-                ),
+                () -> assertEquals(BigDecimal.valueOf(8), merged.intAvg()),
 
                 () -> assertEquals(3, merged.floatCount()),
                 () -> assertEquals(7.0, merged.floatMax()),

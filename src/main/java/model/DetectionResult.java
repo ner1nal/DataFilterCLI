@@ -1,6 +1,6 @@
 package model;
 
-import common.ErrorMessages;
+import common.ErrorMessage;
 
 public record DetectionResult(
         DataType type,
@@ -10,15 +10,15 @@ public record DetectionResult(
         switch (type) {
             case INTEGER, FLOAT -> {
                 if (value == null) {
-                    throw new IllegalArgumentException(ErrorMessages.INVALID_DETECTION_RESULT_STATE);
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_DETECTION_RESULT_STATE);
                 }
             }
             case STRING -> {
                 if (value != null ) {
-                    throw new IllegalArgumentException(ErrorMessages.INVALID_DETECTION_RESULT_STATE);
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_DETECTION_RESULT_STATE);
                 }
             }
-            default -> throw new IllegalArgumentException(ErrorMessages.INVALID_DETECTION_RESULT_STATE);
+            default -> throw new IllegalArgumentException(ErrorMessage.INVALID_DETECTION_RESULT_STATE);
         }
     }
 }

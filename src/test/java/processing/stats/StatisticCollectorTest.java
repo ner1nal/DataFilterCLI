@@ -4,10 +4,9 @@ import model.DataType;
 import model.DetectionResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import processing.stats.StatisticCollector;
-import processing.stats.StatisticSnapshot;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -52,8 +51,12 @@ public class StatisticCollectorTest {
                 () -> assertEquals(20, snapshot.intMax()),
                 () -> assertEquals(5, snapshot.intMin()),
                 () -> assertEquals(35, snapshot.intSum()),
-                () -> assertTrue(snapshot.intAvg().toPlainString().startsWith("11.666"))
-        );
+                () -> assertEquals(
+                        BigDecimal.valueOf(35)
+                                .divide(BigDecimal.valueOf(3), MathContext.DECIMAL128)
+                                .stripTrailingZeros(),
+                        snapshot.intAvg()
+        ));
     }
 
     @Test

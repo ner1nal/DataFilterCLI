@@ -1,6 +1,6 @@
 package processing;
 
-import common.ErrorMessages;
+import common.ErrorMessage;
 import config.AppConfig;
 import io.ResultWriter;
 import model.DetectionResult;
@@ -43,14 +43,10 @@ public class DataProcessor {
                     results.add(future.get());
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    throw new IOException(ErrorMessages.EXECUTION_INTERRUPTED, e);
+                    throw new IOException(ErrorMessage.EXECUTION_INTERRUPTED, e);
                 } catch (ExecutionException e) {
-                    System.err.printf(ErrorMessages.TASK_EXECUTION_ERROR, e.getCause().getMessage());
+                    System.err.printf(ErrorMessage.TASK_EXECUTION_ERROR, e.getCause().getMessage());
                 }
-            }
-
-            for (FileProcessingResult result : results) {
-                System.out.println(result.fileIndex());
             }
 
             results.sort(Comparator.comparingInt(FileProcessingResult::fileIndex));
@@ -80,7 +76,7 @@ public class DataProcessor {
                     StatisticPrinter.print(mergedSnapshot, config.statisticMode());
                 }
             } catch (IOException e) {
-                throw new IOException(String.format(ErrorMessages.OUTPUT_WRITE_ERROR, e.getMessage()));
+                throw new IOException(String.format(ErrorMessage.OUTPUT_WRITE_ERROR, e.getMessage()));
             }
         } finally {
             executor.shutdown();
@@ -95,7 +91,7 @@ public class DataProcessor {
         try {
             reader = Files.newBufferedReader(Path.of(fileName));
         } catch (IOException e) {
-            System.err.printf(ErrorMessages.FILE_READ_ERROR, fileName);
+            System.err.printf(ErrorMessage.FILE_READ_ERROR, fileName);
             return new FileProcessingResult(index, List.of(), null, true);
         }
 
@@ -109,7 +105,7 @@ public class DataProcessor {
 
             return new FileProcessingResult(index, entries, localStats.getSnapshot(), false);
         } catch (IOException e) {
-            System.err.printf(ErrorMessages.FILE_READ_ERROR, fileName);
+            System.err.printf(ErrorMessage.FILE_READ_ERROR, fileName);
             return new FileProcessingResult(index, List.of(), null, true);
         }
     }
